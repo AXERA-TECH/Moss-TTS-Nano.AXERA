@@ -1,0 +1,68 @@
+{
+  "model_type": "ONNX",
+  "npu_mode": "NPU3",
+  "input": "./onnx/moss_tts_local_fixed_sampled_frame.onnx",
+  "output_name": "tts_local_fixed_sampled_frame.axmodel",
+  "output_dir": "./build-tts_local_fixed_sampled_frame",
+  "target_hardware": "AX650",
+  "onnx_opt": {
+    "disable_onnx_optimization": false,
+    "enable_onnxsim": false
+  },
+  "quant": {
+    "input_configs": [
+      {
+        "tensor_name": "global_hidden",
+        "calibration_dataset": "./calib_data_static_onnxsim/local_fixed_sampled_frame/global_hidden.tar.gz",
+        "calibration_format": "Numpy",
+        "calibration_size": -1
+      },
+      {
+        "tensor_name": "repetition_seen_mask",
+        "calibration_dataset": "./calib_data_static_onnxsim/local_fixed_sampled_frame/repetition_seen_mask.tar.gz",
+        "calibration_format": "Numpy",
+        "calibration_size": -1
+      },
+      {
+        "tensor_name": "assistant_random_u",
+        "calibration_dataset": "./calib_data_static_onnxsim/local_fixed_sampled_frame/assistant_random_u.tar.gz",
+        "calibration_format": "Numpy",
+        "calibration_size": -1
+      }
+    ],
+    "layer_configs": [
+      {
+        "op_type": "LayerNormalization",
+        "data_type": "U16"
+      },
+      {
+        "op_type": "Pow",
+        "data_type": "U16"
+      },
+      {
+        "start_tensor_names": [
+          "DEFAULT"
+        ],
+        "end_tensor_names": [
+          "DEFAULT"
+        ],
+        "data_type": "FP32"
+      }
+    ],
+    "calibration_method": "MinMax",
+    "enable_smooth_quant": true,
+    "conv_bias_data_type": "FP32",
+    "precision_analysis": true,
+    "precision_analysis_method": "EndToEnd",
+    "disable_auto_refine_scale": true,
+    "transformer_opt_level": 0
+  },
+  "input_processors": [
+    {
+      "tensor_name": "DEFAULT"
+    }
+  ],
+  "compiler": {
+    "check": 0
+  }
+}

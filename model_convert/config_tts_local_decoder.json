@@ -1,0 +1,50 @@
+{
+  "model_type": "ONNX",
+  "npu_mode": "NPU3",
+  "input": "./onnx/moss_tts_local_decoder.onnx",
+  "output_name": "tts_local_decoder.axmodel",
+  "output_dir": "./build-tts_local_decoder",
+  "target_hardware": "AX650",
+  "onnx_opt": {
+    "disable_onnx_optimization": false,
+    "enable_onnxsim": true
+  },
+  "quant": {
+    "input_configs": [
+      {
+        "tensor_name": "global_hidden",
+        "calibration_dataset": "./calib_data_static_onnxsim/local_decoder/global_hidden.tar.gz",
+        "calibration_format": "Numpy",
+        "calibration_size": -1
+      },
+      {
+        "tensor_name": "text_token_id",
+        "calibration_dataset": "./calib_data_static_onnxsim/local_decoder/text_token_id.tar.gz",
+        "calibration_format": "Numpy",
+        "calibration_size": -1
+      },
+      {
+        "tensor_name": "audio_prefix_token_ids",
+        "calibration_dataset": "./calib_data_static_onnxsim/local_decoder/audio_prefix_token_ids.tar.gz",
+        "calibration_format": "Numpy",
+        "calibration_size": -1
+      }
+    ],
+    "layer_configs": [
+      {
+        "start_tensor_names": ["DEFAULT"],
+        "end_tensor_names": ["DEFAULT"],
+        "data_type": "U16"
+      }
+    ],
+    "calibration_method": "MinMax",
+    "enable_smooth_quant": true,
+    "conv_bias_data_type": "FP32",
+    "precision_analysis": true,
+    "precision_analysis_method": "EndToEnd",
+    "disable_auto_refine_scale": true,
+    "transformer_opt_level": 0
+  },
+  "input_processors": [{"tensor_name": "DEFAULT"}],
+  "compiler": {"check": 0}
+}
