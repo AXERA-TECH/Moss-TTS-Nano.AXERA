@@ -1,29 +1,4 @@
-"""
-patch_03_tts_fixed_frame_axclip.py
-===================================
-修复 tts_local_fixed_sampled_frame 中的 AxClip dtype mismatch 问题：
 
-  错误：AxClip, dtype.num_bits=16, lut.output_dtype.num_bits=32
-  原因：ReduceSum(int64) → Clip(int64, max=24) 路径中，AX650 将 int64
-        映射为 S32，生成 32-bit LUT，与全局 U16 量化不兼容。
-
-修复（ONNX 预处理）：
-  1. ReduceSum 输出后插入 Cast(int64 → float32)
-  2. Clip 的 max initializer 从 int64(24) 改为 float32(24.0)
-  3. GatherElements 的 indices 输入前插入 Cast(float32 → int64)
-
-⚠️  修复后必须在 config_tts_local_fixed_sampled_frame.json 中禁用 onnxsim：
-    "onnx_opt": { "enable_onnxsim": false }
-    否则 onnxslim 会把 Cast(i64→f32)→...→Cast(f32→i64) 链折叠删除，补丁失效。
-
-输入：ptq_build/onnx/moss_tts_local_fixed_sampled_frame.onnx
-输出：原地覆盖写回，同时保存 patched_moss_tts_local_fixed_sampled_frame.onnx 备份
-
-用法：
-    python patches/patch_03_tts_fixed_frame_axclip.py
-    python patches/patch_03_tts_fixed_frame_axclip.py \\
-        --input /path/in.onnx --output /path/out.onnx
-"""
 from __future__ import annotations
 
 import argparse

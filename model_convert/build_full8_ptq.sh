@@ -1,18 +1,4 @@
 #!/usr/bin/env bash
-# build_full8_ptq.sh
-# ==================
-# 对全 8 静态 onnxsim ONNX 模型进行 Pulsar2 PTQ 量化（AX650）。
-#
-# 使用方法（base 环境）：
-#   source "$NPU_DEV_ENV"
-#   cd moss-tts-nano-onnx-quant-refactor/model_convert
-#   bash build_full8_ptq.sh 2>&1 | tee build_full8_ptq.log
-#
-# 如需单独重建某个模型（清除缓存）：
-#   rm -rf build-<model_name>/
-#   bash build_full8_ptq.sh
-#
-# 所有 8 个模型预计耗时约 60-120 分钟。
 
 set -eo pipefail
 

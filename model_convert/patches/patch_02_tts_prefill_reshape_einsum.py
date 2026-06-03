@@ -1,28 +1,4 @@
-"""
-patch_02_tts_prefill_reshape_einsum.py
-======================================
-修复 tts_prefill 中 Pulsar2 前端不兼容的两个问题：
 
-  问题1 – 动态 Reshape shape
-    模型中 24 个 Reshape 节点的 shape 输入由 Shape→Slice→Concat 动态计算，
-    PTQ 校准期间无法静态推导输出 shape。
-    修复：用 onnx.shape_inference 推断静态 shape，替换为 Constant 初始化器。
-
-  问题2 – Einsum("bs,d->bsd") 不支持
-    Pulsar2 不支持 Einsum 算子。
-    修复：替换为等价的 Unsqueeze + Mul：
-      inp0(B,S) → Unsqueeze([2]) → (B,S,1)
-      inp1(D)   → Unsqueeze([0,1]) → (1,1,D)
-      Mul with broadcast → (B,S,D)
-
-输入：ptq_build/onnx/moss_tts_prefill.onnx（onnxsim 静态副本）
-输出：原地覆盖写回，同时保存 patched_moss_tts_prefill.onnx 备份
-
-用法：
-    python patches/patch_02_tts_prefill_reshape_einsum.py
-    python patches/patch_02_tts_prefill_reshape_einsum.py \\
-        --input /path/to/moss_tts_prefill.onnx --output /path/out.onnx
-"""
 from __future__ import annotations
 
 import argparse

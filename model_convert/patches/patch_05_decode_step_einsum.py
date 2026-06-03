@@ -1,29 +1,4 @@
-"""
-patch_05_decode_step_einsum.py
-==============================
-修复 tts_decode_step 和 tts_local_cached_step 静态模型中 Pulsar2 不支持的算子：
 
-  问题1 – Einsum("bs,d->bsd") 不支持
-    与 tts_prefill（patch_02）相同，替换为 Unsqueeze + Mul。
-
-  问题2 – Pulsar2 内部 onnxslim 将 Unsqueeze+Unsqueeze+Mul 模式重识别为 Einsum
-    Pulsar2 使用 onnxslim 作为前端简化器，会将双 Unsqueeze + Mul 的 pattern 还原为
-    Einsum 节点。解决方案：替换后立即对模型运行 onnxsim（标准 onnx-simplifier），
-    将 Unsqueeze(Constant, axes) 折叠为初始化器，破坏 onnxslim 识别的双 Unsqueeze 模式。
-
-  注意：Pulsar2 config 中必须设置 "enable_onnxsim": false，否则 Pulsar2 内部仍会
-    强制运行 onnxslim（当检测到 Constant 节点时），重新创建 Einsum。
-    本脚本在补丁后主动运行 onnxsim，消除所有 Constant 节点，使 Pulsar2 不再触发强制逻辑。
-
-输入：
-    ptq_build/onnx/moss_tts_decode_step_static.onnx
-    ptq_build/onnx/moss_tts_local_cached_step_static.onnx
-输出：原地覆盖，同时保存 patched_*.onnx 备份
-
-用法：
-    python patches/patch_05_decode_step_einsum.py
-    python patches/patch_05_decode_step_einsum.py --input a.onnx --output b.onnx
-"""
 from __future__ import annotations
 
 import argparse

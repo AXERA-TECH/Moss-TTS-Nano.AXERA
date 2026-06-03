@@ -1,6 +1,6 @@
 # Moss-TTS-Nano.AXERA
 
-MOSS-TTS-Nano 静态 ONNX 导出、ONNX Runtime 验证、校准数据生成和 Pulsar2 量化工程。
+MOSS-TTS-Nano 静态 ONNX 导出、ONNX 推理验证、校准数据生成和 Pulsar2 量化demo。
 
 ## 原始模型
 
@@ -161,3 +161,6 @@ bash 02_infer_onnx.sh
 bash 03_generate_calib.sh
 bash 04_quant.sh
 ```
+
+参考：
+[MOSS-TTS-Nano](https://github.com/OpenMOSS/MOSS-TTS-Nano)

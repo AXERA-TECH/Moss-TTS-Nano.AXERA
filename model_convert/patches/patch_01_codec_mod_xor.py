@@ -1,19 +1,3 @@
-"""
-patch_01_codec_mod_xor.py
-=========================
-修复 codec_decode / codec_decode_step 中 Pulsar2 不支持的算子：
-  - Mod(x, 2)  →  Cast(f32) → Div(2.0) → Floor → Cast(i64) → Mul(2) → Sub
-  - Xor(a, b)  →  Equal(a, b) → Not
-
-输入：ptq_build/onnx/ 中的 codec decode ONNX（已是 onnxsim 静态副本）
-输出：原地覆盖写回，同时保存 patched_*.onnx 备份
-
-用法：
-    python patches/patch_01_codec_mod_xor.py                  # 使用默认路径
-    python patches/patch_01_codec_mod_xor.py \\
-        --input  /path/to/decode_full.onnx /path/to/decode_step.onnx \\
-        --output /path/out_full.onnx       /path/out_step.onnx
-"""
 from __future__ import annotations
 
 import argparse
