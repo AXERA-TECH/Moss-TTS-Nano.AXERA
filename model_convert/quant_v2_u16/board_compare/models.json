@@ -1,0 +1,81 @@
+{
+  "format_version": 1,
+  "description": "Seven AX650 board-side ONNX Runtime versus axengine comparisons. codec_encode is deliberately excluded.",
+  "models": [
+    {
+      "model_key": "tts_prefill",
+      "onnx_path": "ptq_onnx/patched_moss_tts_prefill_finite_mask.onnx",
+      "axmodel_path": "axmodels/tts_prefill.axmodel",
+      "calibration_group": "prefill",
+      "input_names": ["input_ids", "attention_mask"]
+    },
+    {
+      "model_key": "tts_decode_step",
+      "onnx_path": "ptq_onnx/moss_tts_decode_step.onnx",
+      "axmodel_path": "axmodels/tts_decode_step.axmodel",
+      "calibration_group": "decode",
+      "input_names": [
+        "input_ids", "past_valid_lengths",
+        "past_key_0", "past_value_0", "past_key_1", "past_value_1",
+        "past_key_2", "past_value_2", "past_key_3", "past_value_3",
+        "past_key_4", "past_value_4", "past_key_5", "past_value_5",
+        "past_key_6", "past_value_6", "past_key_7", "past_value_7",
+        "past_key_8", "past_value_8", "past_key_9", "past_value_9",
+        "past_key_10", "past_value_10", "past_key_11", "past_value_11"
+      ]
+    },
+    {
+      "model_key": "tts_local_decoder",
+      "onnx_path": "ptq_onnx/moss_tts_local_decoder.onnx",
+      "axmodel_path": "axmodels/tts_local_decoder.axmodel",
+      "calibration_group": "local_decoder",
+      "input_names": ["global_hidden", "text_token_id", "audio_prefix_token_ids"]
+    },
+    {
+      "model_key": "tts_local_cached_step",
+      "onnx_path": "ptq_onnx/moss_tts_local_cached_step.onnx",
+      "axmodel_path": "axmodels/tts_local_cached_step.axmodel",
+      "calibration_group": "local_cached_step",
+      "input_names": [
+        "global_hidden", "text_token_id", "audio_token_id", "channel_index",
+        "step_type", "past_valid_lengths", "local_past_key_0", "local_past_value_0"
+      ]
+    },
+    {
+      "model_key": "tts_local_fixed_sampled_frame",
+      "onnx_path": "ptq_onnx/moss_tts_local_fixed_sampled_frame.onnx",
+      "axmodel_path": "axmodels/tts_local_fixed_sampled_frame.axmodel",
+      "calibration_group": "local_fixed_sampled_frame",
+      "input_names": ["global_hidden", "repetition_seen_mask", "assistant_random_u"]
+    },
+    {
+      "model_key": "codec_decode",
+      "onnx_path": "ptq_onnx/moss_audio_tokenizer_decode_full.onnx",
+      "axmodel_path": "axmodels/codec_decode.axmodel",
+      "calibration_group": "codec_decode",
+      "input_names": ["audio_codes", "audio_code_lengths"]
+    },
+    {
+      "model_key": "codec_decode_step",
+      "onnx_path": "ptq_onnx/patched_moss_audio_tokenizer_decode_step_no_scatternd.onnx",
+      "axmodel_path": "axmodels/codec_decode_step.axmodel",
+      "calibration_group": "codec_decode_step",
+      "input_names": [
+        "audio_codes", "audio_code_lengths",
+        "transformer_offset_0", "transformer_offset_1", "transformer_offset_2", "transformer_offset_3",
+        "attn_offset_0", "attn_cached_keys_0", "attn_cached_values_0", "attn_cached_positions_0",
+        "attn_offset_1", "attn_cached_keys_1", "attn_cached_values_1", "attn_cached_positions_1",
+        "attn_offset_2", "attn_cached_keys_2", "attn_cached_values_2", "attn_cached_positions_2",
+        "attn_offset_3", "attn_cached_keys_3", "attn_cached_values_3", "attn_cached_positions_3",
+        "attn_offset_4", "attn_cached_keys_4", "attn_cached_values_4", "attn_cached_positions_4",
+        "attn_offset_5", "attn_cached_keys_5", "attn_cached_values_5", "attn_cached_positions_5",
+        "attn_offset_6", "attn_cached_keys_6", "attn_cached_values_6", "attn_cached_positions_6",
+        "attn_offset_7", "attn_cached_keys_7", "attn_cached_values_7", "attn_cached_positions_7",
+        "attn_offset_8", "attn_cached_keys_8", "attn_cached_values_8", "attn_cached_positions_8",
+        "attn_offset_9", "attn_cached_keys_9", "attn_cached_values_9", "attn_cached_positions_9",
+        "attn_offset_10", "attn_cached_keys_10", "attn_cached_values_10", "attn_cached_positions_10",
+        "attn_offset_11", "attn_cached_keys_11", "attn_cached_values_11", "attn_cached_positions_11"
+      ]
+    }
+  ]
+}

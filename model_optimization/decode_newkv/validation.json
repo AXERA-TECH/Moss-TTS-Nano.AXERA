@@ -1,0 +1,480 @@
+{
+  "onnxruntime": "1.23.1",
+  "threads": 4,
+  "runs": 8,
+  "reference": "/data/shared/huyuan/TTS_quant/moss-tts-nano/MOSS-TTS-Nano.AXERA/models/onnxmodels/tts_decode_step.onnx",
+  "optimized": "/data/shared/huyuan/TTS_quant/moss-tts-nano/MOSS-TTS-Nano.AXERA.Optimized/models/onnxmodels/tts_decode_step_newkv.onnx",
+  "comparisons": [
+    {
+      "name": "global_hidden",
+      "reference_shape": [
+        1,
+        1,
+        768
+      ],
+      "optimized_shape": [
+        1,
+        1,
+        768
+      ],
+      "cosine": 1.0000000000000002,
+      "max_abs": 0.0,
+      "exact": true
+    },
+    {
+      "name": "present_key_0",
+      "reference_shape": [
+        1,
+        1,
+        12,
+        64
+      ],
+      "optimized_shape": [
+        1,
+        1,
+        12,
+        64
+      ],
+      "cosine": 1.0,
+      "max_abs": 0.0,
+      "exact": true
+    },
+    {
+      "name": "present_value_0",
+      "reference_shape": [
+        1,
+        1,
+        12,
+        64
+      ],
+      "optimized_shape": [
+        1,
+        1,
+        12,
+        64
+      ],
+      "cosine": 1.0000000000000002,
+      "max_abs": 0.0,
+      "exact": true
+    },
+    {
+      "name": "present_key_1",
+      "reference_shape": [
+        1,
+        1,
+        12,
+        64
+      ],
+      "optimized_shape": [
+        1,
+        1,
+        12,
+        64
+      ],
+      "cosine": 1.0,
+      "max_abs": 0.0,
+      "exact": true
+    },
+    {
+      "name": "present_value_1",
+      "reference_shape": [
+        1,
+        1,
+        12,
+        64
+      ],
+      "optimized_shape": [
+        1,
+        1,
+        12,
+        64
+      ],
+      "cosine": 1.0000000000000002,
+      "max_abs": 0.0,
+      "exact": true
+    },
+    {
+      "name": "present_key_2",
+      "reference_shape": [
+        1,
+        1,
+        12,
+        64
+      ],
+      "optimized_shape": [
+        1,
+        1,
+        12,
+        64
+      ],
+      "cosine": 0.9999999999999998,
+      "max_abs": 0.0,
+      "exact": true
+    },
+    {
+      "name": "present_value_2",
+      "reference_shape": [
+        1,
+        1,
+        12,
+        64
+      ],
+      "optimized_shape": [
+        1,
+        1,
+        12,
+        64
+      ],
+      "cosine": 1.0,
+      "max_abs": 0.0,
+      "exact": true
+    },
+    {
+      "name": "present_key_3",
+      "reference_shape": [
+        1,
+        1,
+        12,
+        64
+      ],
+      "optimized_shape": [
+        1,
+        1,
+        12,
+        64
+      ],
+      "cosine": 1.0,
+      "max_abs": 0.0,
+      "exact": true
+    },
+    {
+      "name": "present_value_3",
+      "reference_shape": [
+        1,
+        1,
+        12,
+        64
+      ],
+      "optimized_shape": [
+        1,
+        1,
+        12,
+        64
+      ],
+      "cosine": 1.0,
+      "max_abs": 0.0,
+      "exact": true
+    },
+    {
+      "name": "present_key_4",
+      "reference_shape": [
+        1,
+        1,
+        12,
+        64
+      ],
+      "optimized_shape": [
+        1,
+        1,
+        12,
+        64
+      ],
+      "cosine": 1.0,
+      "max_abs": 0.0,
+      "exact": true
+    },
+    {
+      "name": "present_value_4",
+      "reference_shape": [
+        1,
+        1,
+        12,
+        64
+      ],
+      "optimized_shape": [
+        1,
+        1,
+        12,
+        64
+      ],
+      "cosine": 1.0,
+      "max_abs": 0.0,
+      "exact": true
+    },
+    {
+      "name": "present_key_5",
+      "reference_shape": [
+        1,
+        1,
+        12,
+        64
+      ],
+      "optimized_shape": [
+        1,
+        1,
+        12,
+        64
+      ],
+      "cosine": 1.0,
+      "max_abs": 0.0,
+      "exact": true
+    },
+    {
+      "name": "present_value_5",
+      "reference_shape": [
+        1,
+        1,
+        12,
+        64
+      ],
+      "optimized_shape": [
+        1,
+        1,
+        12,
+        64
+      ],
+      "cosine": 1.0000000000000002,
+      "max_abs": 0.0,
+      "exact": true
+    },
+    {
+      "name": "present_key_6",
+      "reference_shape": [
+        1,
+        1,
+        12,
+        64
+      ],
+      "optimized_shape": [
+        1,
+        1,
+        12,
+        64
+      ],
+      "cosine": 1.0,
+      "max_abs": 0.0,
+      "exact": true
+    },
+    {
+      "name": "present_value_6",
+      "reference_shape": [
+        1,
+        1,
+        12,
+        64
+      ],
+      "optimized_shape": [
+        1,
+        1,
+        12,
+        64
+      ],
+      "cosine": 1.0000000000000002,
+      "max_abs": 0.0,
+      "exact": true
+    },
+    {
+      "name": "present_key_7",
+      "reference_shape": [
+        1,
+        1,
+        12,
+        64
+      ],
+      "optimized_shape": [
+        1,
+        1,
+        12,
+        64
+      ],
+      "cosine": 1.0,
+      "max_abs": 0.0,
+      "exact": true
+    },
+    {
+      "name": "present_value_7",
+      "reference_shape": [
+        1,
+        1,
+        12,
+        64
+      ],
+      "optimized_shape": [
+        1,
+        1,
+        12,
+        64
+      ],
+      "cosine": 0.9999999999999999,
+      "max_abs": 0.0,
+      "exact": true
+    },
+    {
+      "name": "present_key_8",
+      "reference_shape": [
+        1,
+        1,
+        12,
+        64
+      ],
+      "optimized_shape": [
+        1,
+        1,
+        12,
+        64
+      ],
+      "cosine": 0.9999999999999999,
+      "max_abs": 0.0,
+      "exact": true
+    },
+    {
+      "name": "present_value_8",
+      "reference_shape": [
+        1,
+        1,
+        12,
+        64
+      ],
+      "optimized_shape": [
+        1,
+        1,
+        12,
+        64
+      ],
+      "cosine": 1.0000000000000002,
+      "max_abs": 0.0,
+      "exact": true
+    },
+    {
+      "name": "present_key_9",
+      "reference_shape": [
+        1,
+        1,
+        12,
+        64
+      ],
+      "optimized_shape": [
+        1,
+        1,
+        12,
+        64
+      ],
+      "cosine": 0.9999999999999998,
+      "max_abs": 0.0,
+      "exact": true
+    },
+    {
+      "name": "present_value_9",
+      "reference_shape": [
+        1,
+        1,
+        12,
+        64
+      ],
+      "optimized_shape": [
+        1,
+        1,
+        12,
+        64
+      ],
+      "cosine": 1.0,
+      "max_abs": 0.0,
+      "exact": true
+    },
+    {
+      "name": "present_key_10",
+      "reference_shape": [
+        1,
+        1,
+        12,
+        64
+      ],
+      "optimized_shape": [
+        1,
+        1,
+        12,
+        64
+      ],
+      "cosine": 1.0000000000000002,
+      "max_abs": 0.0,
+      "exact": true
+    },
+    {
+      "name": "present_value_10",
+      "reference_shape": [
+        1,
+        1,
+        12,
+        64
+      ],
+      "optimized_shape": [
+        1,
+        1,
+        12,
+        64
+      ],
+      "cosine": 1.0,
+      "max_abs": 0.0,
+      "exact": true
+    },
+    {
+      "name": "present_key_11",
+      "reference_shape": [
+        1,
+        1,
+        12,
+        64
+      ],
+      "optimized_shape": [
+        1,
+        1,
+        12,
+        64
+      ],
+      "cosine": 1.0,
+      "max_abs": 0.0,
+      "exact": true
+    },
+    {
+      "name": "present_value_11",
+      "reference_shape": [
+        1,
+        1,
+        12,
+        64
+      ],
+      "optimized_shape": [
+        1,
+        1,
+        12,
+        64
+      ],
+      "cosine": 1.0,
+      "max_abs": 0.0,
+      "exact": true
+    }
+  ],
+  "reference_ms": [
+    18.421130254864693,
+    16.39273390173912,
+    16.154994256794453,
+    16.222028993070126,
+    16.5089787915349,
+    16.553599387407303,
+    16.520704608410597,
+    16.167980153113604
+  ],
+  "optimized_ms": [
+    15.89171588420868,
+    15.48062078654766,
+    15.88287902995944,
+    15.916344244033098,
+    15.667391009628773,
+    15.782759059220552,
+    19.7490812279284,
+    15.853638760745525
+  ],
+  "reference_avg_ms": 16.61776879336685,
+  "optimized_avg_ms": 16.278053750284016,
+  "speedup": 1.020869512307447
+}

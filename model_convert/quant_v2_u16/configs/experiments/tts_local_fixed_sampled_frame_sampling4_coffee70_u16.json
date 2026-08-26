@@ -1,0 +1,107 @@
+{
+  "model_type": "ONNX",
+  "npu_mode": "NPU3",
+  "input": "/data/shared/huyuan/TTS_quant/moss-tts-nano/Moss-TTS-Nano.AXERA/model_convert/quant_v2_u16/onnx_export/tts_sampling4_slim/moss_tts_local_fixed_sampled_frame_sampling4_fp32_index_clips.onnx",
+  "output_name": "tts_local_fixed_sampled_frame.axmodel",
+  "output_dir": "/data/shared/huyuan/TTS_quant/moss-tts-nano/Moss-TTS-Nano.AXERA/model_convert/quant_v2_u16/builds/tts_local_fixed_sampled_frame_sampling4_coffee70_u16",
+  "target_hardware": "AX650",
+  "onnx_opt": {
+    "disable_onnx_optimization": true,
+    "enable_onnxsim": false
+  },
+  "quant": {
+    "input_configs": [
+      {
+        "tensor_name": "global_hidden",
+        "calibration_dataset": "/data/shared/huyuan/TTS_quant/moss-tts-nano/Moss-TTS-Nano.AXERA/model_convert/quant_v2_u16/calibration/local_fixed_sampled_frame_sampling4_coffee70_base26/global_hidden.tar.gz",
+        "calibration_format": "Numpy",
+        "calibration_size": 96
+      },
+      {
+        "tensor_name": "repetition_seen_mask",
+        "calibration_dataset": "/data/shared/huyuan/TTS_quant/moss-tts-nano/Moss-TTS-Nano.AXERA/model_convert/quant_v2_u16/calibration/local_fixed_sampled_frame_sampling4_coffee70_base26/repetition_seen_mask.tar.gz",
+        "calibration_format": "Numpy",
+        "calibration_size": 96
+      },
+      {
+        "tensor_name": "assistant_random_u",
+        "calibration_dataset": "/data/shared/huyuan/TTS_quant/moss-tts-nano/Moss-TTS-Nano.AXERA/model_convert/quant_v2_u16/calibration/local_fixed_sampled_frame_sampling4_coffee70_base26/assistant_random_u.tar.gz",
+        "calibration_format": "Numpy",
+        "calibration_size": 96
+      },
+      {
+        "tensor_name": "audio_random_u",
+        "calibration_dataset": "/data/shared/huyuan/TTS_quant/moss-tts-nano/Moss-TTS-Nano.AXERA/model_convert/quant_v2_u16/calibration/local_fixed_sampled_frame_sampling4_coffee70_base26/audio_random_u.tar.gz",
+        "calibration_format": "Numpy",
+        "calibration_size": 96
+      }
+    ],
+    "layer_configs": [
+      {
+        "layer_name": "/Gather_14",
+        "data_type": "FP32"
+      },
+      {
+        "layer_names": [
+          "/Clip_2_fp32", "/Clip_4_fp32", "/Clip_6_fp32", "/Clip_8_fp32",
+          "/Clip_10_fp32", "/Clip_12_fp32", "/Clip_14_fp32", "/Clip_16_fp32",
+          "/Clip_18_fp32", "/Clip_20_fp32", "/Clip_22_fp32", "/Clip_24_fp32",
+          "/Clip_26_fp32", "/Clip_28_fp32", "/Clip_30_fp32", "/Clip_32_fp32",
+          "/mlp/fc_out_1/MatMul",
+          "/mlp/fc_out_2/MatMul", "/mlp/fc_out_2/Add",
+          "/mlp/fc_out_3/MatMul", "/mlp/fc_out_3/Add",
+          "/mlp/fc_out_4/MatMul", "/mlp/fc_out_4/Add",
+          "/mlp/fc_out_5/MatMul", "/mlp/fc_out_5/Add",
+          "/mlp/fc_out_6/MatMul", "/mlp/fc_out_6/Add",
+          "/mlp/fc_out_7/MatMul", "/mlp/fc_out_7/Add",
+          "/mlp/fc_out_8/MatMul", "/mlp/fc_out_8/Add",
+          "/mlp/fc_out_9/MatMul", "/mlp/fc_out_9/Add",
+          "/mlp/fc_out_10/MatMul", "/mlp/fc_out_10/Add",
+          "/mlp/fc_out_11/MatMul", "/mlp/fc_out_11/Add",
+          "/mlp/fc_out_12/MatMul", "/mlp/fc_out_12/Add",
+          "/mlp/fc_out_13/MatMul", "/mlp/fc_out_13/Add",
+          "/mlp/fc_out_14/MatMul", "/mlp/fc_out_14/Add",
+          "/mlp/fc_out_15/MatMul", "/mlp/fc_out_15/Add",
+          "/mlp/fc_out_16/MatMul", "/mlp/fc_out_16/Add",
+          "/Add_10", "/Add_16", "/Add_22", "/Add_28",
+          "/Add_34", "/Add_40", "/Add_46", "/Add_52",
+          "/Add_58", "/Add_64", "/Add_70", "/Add_76",
+          "/Add_82", "/Add_88", "/Add_94", "/Add_100",
+          "/audio_lm_heads.0/MatMul", "/audio_lm_heads.1/MatMul",
+          "/audio_lm_heads.2/MatMul", "/audio_lm_heads.3/MatMul",
+          "/audio_lm_heads.4/MatMul", "/audio_lm_heads.5/MatMul",
+          "/audio_lm_heads.6/MatMul", "/audio_lm_heads.7/MatMul",
+          "/audio_lm_heads.8/MatMul", "/audio_lm_heads.9/MatMul",
+          "/audio_lm_heads.10/MatMul", "/audio_lm_heads.11/MatMul",
+          "/audio_lm_heads.12/MatMul", "/audio_lm_heads.13/MatMul",
+          "/audio_lm_heads.14/MatMul", "/audio_lm_heads.15/MatMul"
+        ],
+        "data_type": "FP32"
+      },
+      {
+        "start_tensor_names": ["DEFAULT"],
+        "end_tensor_names": ["DEFAULT"],
+        "data_type": "U16"
+      }
+    ],
+    "calibration_method": "MinMax",
+    "enable_smooth_quant": true,
+    "smooth_quant_threshold": 0.2,
+    "smooth_quant_strength": 0.6,
+    "conv_bias_data_type": "S32",
+    "ln_scale_data_type": "FP32",
+    "precision_analysis": true,
+    "precision_analysis_method": "EndToEnd",
+    "disable_auto_refine_scale": false,
+    "transformer_opt_level": 1
+  },
+  "input_processors": [
+    {"tensor_name": "DEFAULT"}
+  ],
+  "compiler": {
+    "check": 0,
+    "check_mode": "CheckOutput",
+    "check_cosine_simularity": 0.98
+  }
+}
+

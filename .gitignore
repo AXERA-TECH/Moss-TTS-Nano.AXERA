@@ -1,0 +1,37 @@
+__pycache__/
+.cache/
+.work_tmp/
+build/
+cpp/build/
+cpp/bin/
+outputs/
+generated_audio/
+models/**/*.axmodel
+models/**/*.onnx
+models/**/*.data
+models/**/*.bin
+models/**/*.pt
+models/**/*.pth
+# Keep generated weights out of the source repository regardless of which
+# conversion experiment produced them.
+*.axmodel
+*.onnx
+*.data
+*.pt
+*.pth
+*.bin
+model_convert/**/build*/
+model_convert/**/calibration/
+model_convert/**/reports/
+model_convert/**/outputs/
+model_convert/**/onnx/
+model_convert/**/onnx_export/
+model_convert/**/onnxsim/
+model_convert/**/ptq_onnx/
+model_convert/**/axmodels/
+model_convert/**/compiler/
+model_convert/**/frontend/
+model_convert/**/quant/
+*.wav
+*.npy
+*.tar.gz

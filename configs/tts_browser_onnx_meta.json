@@ -2,11 +2,11 @@
   "format_version": 1,
   "checkpoint_path": "MOSS-TTS-Nano",
   "files": {
-    "prefill": "../model_convert/onnx/moss_tts_prefill.onnx",
-    "decode_step": "../model_convert/onnx/moss_tts_decode_step.onnx",
-    "local_decoder": "../model_convert/onnx/moss_tts_local_decoder.onnx",
-    "local_cached_step": "../model_convert/onnx/moss_tts_local_cached_step.onnx",
-    "local_fixed_sampled_frame": "../model_convert/onnx/moss_tts_local_fixed_sampled_frame.onnx"
+    "prefill": "../models/onnxmodels/moss_tts_prefill.onnx",
+    "decode_step": "../models/onnxmodels/tts_decode_step.onnx",
+    "local_decoder": "../models/onnxmodels/moss_tts_local_decoder.onnx",
+    "local_cached_step": "../models/onnxmodels/moss_tts_local_cached_step.onnx",
+    "local_fixed_sampled_frame": "../models/onnxmodels/moss_tts_local_fixed_sampled_frame.onnx"
   },
   "external_data_files": {
     "moss_tts_prefill.onnx": [

@@ -1,0 +1,9 @@
+{
+  "profile": "short_dynamic_256",
+  "target_hardware": "AX650",
+  "npu_mode": "NPU3",
+  "onnx": "/data/shared/huyuan/TTS_quant/moss-tts-nano/Moss-TTS-Nano.AXERA/model_convert/quant_short_dynamic/onnxsim/tts_short_256/moss_tts_prefill.onnx",
+  "config": "/data/shared/huyuan/TTS_quant/moss-tts-nano/Moss-TTS-Nano.AXERA/model_convert/quant_short_dynamic/configs/tts_prefill.json",
+  "input_shapes": "input_ids:1x256x17;attention_mask:1x256",
+  "calibration_dir": "/data/shared/huyuan/TTS_quant/moss-tts-nano/Moss-TTS-Nano.AXERA/model_convert/quant_short_dynamic/calibration/prefill"
+}

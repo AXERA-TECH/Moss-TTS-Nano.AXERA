@@ -1,24 +1,5 @@
-# numpy
-# torch==2.8.0
-# torchaudio==2.8.0
-# transformers>=4.57.1
-# sentencepiece
-# onnx
-# onnxsim
-# onnxruntime>=1.16.0
-# soundfile
-# scipy
-# WeTextProcessing
+numpy
+sentencepiece
 
-numpy>=1.24
-fastapi>=0.110.0
-python-multipart>=0.0.9
-sentencepiece>=0.1.99
-torch==2.8.0
-torchaudio==2.8.0
-transformers==4.57.1
-uvicorn>=0.29.0
-WeTextProcessing>=1.0.4.1
-soundfile
-onnxruntime>=1.20.0
-rich
+# Python 推理还需要与板端 AXERA Runtime 匹配的 pyaxengine/axengine wheel。
+# C++ 推理使用板端系统提供的 libax_sys、libax_engine、libax_interpreter。

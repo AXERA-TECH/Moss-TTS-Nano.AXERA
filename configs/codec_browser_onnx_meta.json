@@ -2,9 +2,9 @@
   "format_version": 2,
   "checkpoint_path": "MOSS-Audio-Tokenizer-Nano",
   "files": {
-    "encode": "../model_convert/onnx/moss_audio_tokenizer_encode.onnx",
-    "decode_full": "../model_convert/onnx/moss_audio_tokenizer_decode_full.onnx",
-    "decode_step": "../model_convert/onnx/moss_audio_tokenizer_decode_step.onnx"
+    "encode": "../models/onnxmodels/moss_audio_tokenizer_encode.onnx",
+    "decode_full": "../models/onnxmodels/moss_audio_tokenizer_decode_full.onnx",
+    "decode_step": "../models/onnxmodels/moss_audio_tokenizer_decode_step.onnx"
   },
   "external_data_files": {
     "moss_audio_tokenizer_encode.onnx": [
