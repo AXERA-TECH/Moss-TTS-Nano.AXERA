@@ -11,5 +11,12 @@ if find . -type f \( -name '*.axmodel' -o -name '*.onnx' -o -name '*.data' -o -n
 fi
 bash -n 01_export_static_onnx.sh 02_infer_onnx.sh 03_generate_calib.sh 04_quant.sh \
   cpp/build_ax650.sh cpp/download_toolchains.sh run_cpp.sh run_python.sh
-python3 -m py_compile $(find model_convert python cpp tools -type f -name '*.py' -not -path '*/__pycache__/*')
+python3 -B - <<'PY'
+import ast
+from pathlib import Path
+
+for path in Path('.').glob('**/*.py'):
+    if '__pycache__' not in path.parts:
+        ast.parse(path.read_text(encoding='utf-8'), filename=str(path))
+PY
 echo "[PASS] GitHub source layout has no model or compiled artifacts"
