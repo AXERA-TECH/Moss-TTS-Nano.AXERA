@@ -9,7 +9,7 @@ if(NOT CMAKE_BUILD_TYPE)
 endif()
 
 if(NOT BSP_MSP_DIR)
-    set(BSP_MSP_DIR /data/shared/huyuan/toolchains/ax650n_bsp_sdk/msp/out)
+    message(FATAL_ERROR "BSP_MSP_DIR is required; pass the AX650 BSP msp/out directory")
 endif()
 
 if(NOT EXISTS ${BSP_MSP_DIR})

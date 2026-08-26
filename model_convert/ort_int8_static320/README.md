@@ -21,7 +21,6 @@ actual_prefill_length + max_new_frames <= 320
 Environment:
 
 ```bash
-source /data/huyuan/miniforge3/etc/profile.d/conda.sh
 conda activate moss-quant
 export WORK_TMP=$PWD/.work_tmp
 export TMPDIR=$WORK_TMP/tmp

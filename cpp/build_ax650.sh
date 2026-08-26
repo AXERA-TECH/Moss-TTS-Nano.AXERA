@@ -4,8 +4,8 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
 
-TOOLCHAIN_ROOT="${TOOLCHAIN_ROOT:-/data/shared/huyuan/toolchains/gcc-arm-9.2-2019.12-x86_64-aarch64-none-linux-gnu}"
-BSP_MSP_DIR="${BSP_MSP_DIR:-/data/shared/huyuan/toolchains/ax650n_bsp_sdk/msp/out}"
+TOOLCHAIN_ROOT="${TOOLCHAIN_ROOT:-${HOME}/axera-toolchains/gcc-arm-9.2-2019.12-x86_64-aarch64-none-linux-gnu}"
+BSP_MSP_DIR="${BSP_MSP_DIR:-${HOME}/axera-toolchains/ax650n_bsp_sdk/msp/out}"
 ONNXRUNTIME_DIR="${ONNXRUNTIME_DIR:-${SCRIPT_DIR}/third_party/onnxruntime_1.23.2}"
 ONNXRUNTIME_INCLUDE_DIR="${ONNXRUNTIME_INCLUDE_DIR:-${ONNXRUNTIME_DIR}/include}"
 ONNXRUNTIME_LIBRARY="${ONNXRUNTIME_LIBRARY:-${ONNXRUNTIME_DIR}/lib/libonnxruntime.so}"

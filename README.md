@@ -44,26 +44,26 @@ Moss-TTS-Nano.AXERA/
 
 ## 环境
 
-ONNX 导出、验证和校准数据生成使用 `moss-quant`：
+先创建用于 ONNX 导出、验证和校准数据生成的 Python 环境：
 
 ```bash
+conda create -n moss-quant python=3.10 -y
 conda activate moss-quant
 pip install -r requirements.txt
 ```
 
-Pulsar2 量化使用 base 环境：
+导出、验证和校准数据生成均在 `moss-quant` 环境中执行。执行 Pulsar2
+量化时，请使用已安装 Pulsar2 的量化环境，并确保命令 `pulsar2` 可用；具体环境
+激活方式由客户自己的 Pulsar2 安装决定，工程不绑定某个绝对路径。
+
+如需编译 C++ 板端程序，请先准备 AX650 BSP、AArch64 GCC 和 AArch64 ONNX
+Runtime。GCC 和 BSP 可直接下载：
 
 ```bash
-conda activate base
-source /data/huyuan/npu-codebase/script/npu_dev
+bash cpp/download_toolchains.sh
 ```
 
-本机 AX650 工具链：
-
-```text
-GCC: /data/shared/huyuan/toolchains/gcc-arm-9.2-2019.12-x86_64-aarch64-none-linux-gnu
-BSP: /data/shared/huyuan/toolchains/ax650n_bsp_sdk/msp/out
-```
+脚本默认安装到 `$HOME/axera-toolchains`，也可通过 `TOOLCHAIN_DIR` 指定其他目录。
 
 ## 1. 导出静态 ONNX
 
@@ -129,11 +129,11 @@ prefill.axmodel → local_fixed_sampled_frame.axmodel
 
 ## 6. C++ 编译和板端推理
 
-工具链下载/路径见 `cpp/download_toolchains.sh`。编译 AX650 程序：
+准备好工具链后，使用客户本机的路径编译：
 
 ```bash
-TOOLCHAIN_ROOT=/data/shared/huyuan/toolchains/gcc-arm-9.2-2019.12-x86_64-aarch64-none-linux-gnu \
-BSP_MSP_DIR=/data/shared/huyuan/toolchains/ax650n_bsp_sdk/msp/out \
+TOOLCHAIN_ROOT="$HOME/axera-toolchains/gcc-arm-9.2-2019.12-x86_64-aarch64-none-linux-gnu" \
+BSP_MSP_DIR="$HOME/axera-toolchains/ax650n_bsp_sdk/msp/out" \
 ONNXRUNTIME_DIR=/path/to/onnxruntime-aarch64 \
 bash cpp/build_ax650.sh
 ```
